@@ -28,7 +28,15 @@ Inspect changed layouts, accessibility, and privacy wording as appropriate.
 
 ## Refreshing screenshots
 
-Each `<image-slot>` in `index.html` has a `src` pointing into `assets/`. Replace the file (keep the name) or point `src` at a new one. Phone shots are full simulator captures (status bar and Dynamic Island included) resized to 414×900 with `sips -Z`; the `.pmm-screen` frame is locked to that ratio. Wide shots are resized to at most 1800 px, and their `.pmm-window` wrapper carries an `aspect-ratio` matching the image, so update it if the new capture has different proportions. Sources: SpeedStream, Glovebox and plop from the iOS simulator (each repo's `docs/TESTFLIGHT-AGENT.md` or `docs/testing-and-device-loop.md` lists the launch flags for demo data); ConeCanvas from the Mac editor; Altrove from `docs/verification/screenshots`; AC Autocross Maker from a matplotlib render of `course.json`.
+Each `<image-slot>` in `index.html` has a `src` pointing into `assets/`. Replace the file (keep the name) or point `src` at a new one. Phone shots are full simulator captures (status bar and Dynamic Island included) resized to 414×900 with `sips -Z`; the `.pmm-screen` frame is locked to that ratio. Wide shots are resized to at most 1800 px, and their `.pmm-window` wrapper carries an `aspect-ratio` matching the image, so update it if the new capture has different proportions.
+
+For iOS simulator captures, use the fixtures in each app’s checkout. Confirm that the screen shows sample data before saving the image.
+
+- SpeedStream’s `docs/testing-and-device-loop.md` lists launch routes for the bundled session.
+- Glovebox’s `NavigateVerifyTests.swift` shows how to launch a Debug build with an offline sample fleet.
+- The “Deterministic navigation” entry in plop’s `README.md` covers demo data and direct navigation.
+
+For ConeCanvas, use the Mac editor. Altrove keeps captures in `docs/verification/screenshots`. AC Autocross Maker uses a matplotlib render of `course.json`.
 
 ## Support and privacy
 
